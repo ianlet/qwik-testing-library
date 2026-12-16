@@ -6,3 +6,10 @@ allowBuilds:
   esbuild: true
   less: true
   sharp: true
+# Peer ranges narrower than the versions CI runs them with
+peerDependencyRules:
+  allowedVersions:
+    # Qwik v1 declares vite < 8 and CI tests it on vite 7 and 8
+    "@builder.io/qwik>vite": "8"
+    # tsconfck (from vite-tsconfig-paths) declares typescript 5 and the build runs on 6
+    "tsconfck>typescript": "6"

@@ -16,8 +16,13 @@ updates:
         patterns:
           - "*jsdom*"
           - "*happy-dom*"
-      # Dependabot skips peer dependency conflicts within a group, so major
-      # updates stay out of it and are not proposed while their peers clash
+      # vitest and its packages require each other's exact version
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      # Major updates have their own pull requests, so one that fails the build
+      # (peer dependency clashes included) does not hold back the others
       all:
         update-types: ["minor", "patch"]
         patterns:
