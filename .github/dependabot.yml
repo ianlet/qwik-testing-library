@@ -16,6 +16,11 @@ updates:
         patterns:
           - "*jsdom*"
           - "*happy-dom*"
+      # vitest and its packages require each other's exact version
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
       # Major updates have their own pull requests, so one that fails the build
       # (peer dependency clashes included) does not hold back the others
       all:
