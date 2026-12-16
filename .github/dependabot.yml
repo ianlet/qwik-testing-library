@@ -5,6 +5,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    # Each major update has its own pull request
+    open-pull-requests-limit: 10
     ignore:
       # typescript-eslint does not support TypeScript 7 yet
       - dependency-name: "typescript"
@@ -14,9 +16,6 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/*"
         update-types: ["version-update:semver-major"]
-      # jest-dom 8 and above require vitest 5
-      - dependency-name: "@testing-library/jest-dom"
-        update-types: ["version-update:semver-major"]
       # Types match the oldest Node version tested in CI
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
@@ -25,7 +24,10 @@ updates:
         patterns:
           - "*jsdom*"
           - "*happy-dom*"
+      # Dependabot skips peer dependency conflicts within a group, so major
+      # updates stay out of it and are not proposed while their peers clash
       all:
+        update-types: ["minor", "patch"]
         patterns:
           - "*"
 
