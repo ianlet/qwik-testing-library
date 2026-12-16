@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+env:
+  RELEASE_NODE_VERSION: 26 # required by semantic-release, bundles npm >= 11.5.1 for trusted publishing
+
 permissions:
   contents: read # for checkout
 
@@ -170,6 +173,30 @@ jobs:
       - name: 🔍 Check type declarations
         run: pnpm --filter "{packages/**}" check.types
 
+  release-analysis:
+    name: Release analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ Checkout repo
+        uses: actions/checkout@v7
+
+      - name: 🧱 Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: ⎔ Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.RELEASE_NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: 📥 Download deps
+        run: pnpm install
+
+      - name: 🔍 Check which release each kind of commit triggers
+        run: pnpm test:release
+
   preview:
     name: Preview Release
     if: ${{ github.event_name == 'pull_request' }}
@@ -211,7 +238,7 @@ jobs:
   release:
     name: Release
     if: ${{ github.event_name == 'push' }}
-    needs: [main, build]
+    needs: [main, build, release-analysis]
     runs-on: ubuntu-latest
     permissions:
       contents: write # to be able to publish a GitHub release
@@ -232,7 +259,7 @@ jobs:
       - name: ⎔ Setup node
         uses: actions/setup-node@v7
         with:
-          node-version: 26 # required by semantic-release, bundles npm >= 11.5.1 for trusted publishing
+          node-version: ${{ env.RELEASE_NODE_VERSION }}
           cache: "pnpm"
 
       - name: 📥 Download deps
