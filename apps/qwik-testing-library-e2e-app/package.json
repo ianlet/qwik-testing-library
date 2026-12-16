@@ -45,6 +45,6 @@
     "undici": "*",
     "vite": "8.4.2",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }

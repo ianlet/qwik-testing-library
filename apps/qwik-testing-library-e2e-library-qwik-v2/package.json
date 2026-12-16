@@ -30,6 +30,6 @@
     "typescript-eslint": "^8.75.0",
     "undici": "*",
     "vite": "8.4.2",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }
