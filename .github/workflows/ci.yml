@@ -18,10 +18,11 @@ concurrency:
 
 jobs:
   versions:
-    name: Qwik versions
+    name: Versions in use
     runs-on: ubuntu-latest
     outputs:
       qwik-v2: ${{ steps.qwik.outputs.v2 }}
+      vitest: ${{ steps.vitest.outputs.version }}
     steps:
       - name: ⬇️ Checkout repo
         uses: actions/checkout@v7
@@ -29,6 +30,10 @@ jobs:
       - name: 🔍 Read the Qwik v2 version in use
         id: qwik
         run: echo "v2=$(jq -r '.devDependencies["@qwik.dev/core"]' packages/qwik-testing-library/package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: 🔍 Read the vitest version in use
+        id: vitest
+        run: echo "version=$(jq -r '.devDependencies.vitest' packages/qwik-testing-library/package.json)" >> "$GITHUB_OUTPUT"
 
   main:
     needs: versions
@@ -53,7 +58,7 @@ jobs:
           - { major: "2", version: "2.0.0-rc.0" }
           - { major: "2", version: "${{ needs.versions.outputs.qwik-v2 }}" }
         dom: ["jsdom", "happy-dom"]
-        vitest: ["4"]
+        vitest: ["${{ needs.versions.outputs.vitest }}"]
         vite: ["8"]
         include:
           # Oldest supported vitest, on the latest Qwik versions
@@ -81,22 +86,22 @@ jobs:
           - node: "24"
             qwik: { major: "1", version: "1.12" }
             dom: "jsdom"
-            vitest: "4"
+            vitest: "${{ needs.versions.outputs.vitest }}"
             vite: "7"
           - node: "24"
             qwik: { major: "1", version: "1.12" }
             dom: "happy-dom"
-            vitest: "4"
+            vitest: "${{ needs.versions.outputs.vitest }}"
             vite: "7"
           - node: "24"
             qwik: { major: "1", version: "1.20" }
             dom: "jsdom"
-            vitest: "4"
+            vitest: "${{ needs.versions.outputs.vitest }}"
             vite: "7"
           - node: "24"
             qwik: { major: "1", version: "1.20" }
             dom: "happy-dom"
-            vitest: "4"
+            vitest: "${{ needs.versions.outputs.vitest }}"
             vite: "7"
 
     steps:
