@@ -14,7 +14,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  versions:
+    name: Qwik versions
+    runs-on: ubuntu-latest
+    outputs:
+      qwik-v2: ${{ steps.qwik.outputs.v2 }}
+    steps:
+      - name: ⬇️ Checkout repo
+        uses: actions/checkout@v7
+
+      - name: 🔍 Read the Qwik v2 version in use
+        id: qwik
+        run: echo "v2=$(jq -r '.devDependencies["@qwik.dev/core"]' packages/qwik-testing-library/package.json)" >> "$GITHUB_OUTPUT"
+
   main:
+    needs: versions
     # ignore all-contributors PRs
     if: ${{ !contains(github.head_ref, 'all-contributors') }}
     name: Node ${{ matrix.node }}, Qwik ${{ matrix.qwik.version }}, ${{ matrix.dom }}, vitest ${{ matrix.vitest }}, vite ${{ matrix.vite }}
@@ -34,7 +48,7 @@ jobs:
           - { major: "1", version: "1.19" }
           - { major: "1", version: "1.20" }
           - { major: "2", version: "2.0.0-rc.0" }
-          - { major: "2", version: "2.0.0-rc.4" }
+          - { major: "2", version: "${{ needs.versions.outputs.qwik-v2 }}" }
         dom: ["jsdom", "happy-dom"]
         vitest: ["4"]
         vite: ["8"]
@@ -51,12 +65,12 @@ jobs:
             vitest: "3"
             vite: "8"
           - node: "24"
-            qwik: { major: "2", version: "2.0.0-rc.4" }
+            qwik: { major: "2", version: "${{ needs.versions.outputs.qwik-v2 }}" }
             dom: "jsdom"
             vitest: "3"
             vite: "8"
           - node: "24"
-            qwik: { major: "2", version: "2.0.0-rc.4" }
+            qwik: { major: "2", version: "${{ needs.versions.outputs.qwik-v2 }}" }
             dom: "happy-dom"
             vitest: "3"
             vite: "8"
