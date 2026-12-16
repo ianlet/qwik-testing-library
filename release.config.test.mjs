@@ -6,6 +6,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -15,7 +16,15 @@ import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 
 const workspace = import.meta.dirname;
-const packageDirs = ["packages/qwik-testing-library", "packages/qwik-mock"];
+// Every package the release script runs semantic-release from
+const packageDirs = readdirSync(join(workspace, "packages"), {
+  withFileTypes: true,
+})
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => join("packages", entry.name))
+  .filter((packageDir) =>
+    existsSync(join(workspace, packageDir, "package.json")),
+  );
 
 const gitEnv = {
   GIT_CONFIG_GLOBAL: "/dev/null",
