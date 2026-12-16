@@ -164,6 +164,10 @@ jobs:
       - name: 📥 Download deps
         run: pnpm install
 
+      # A frozen install skips the peer checks, which only run while resolving
+      - name: 🔍 Check peer dependencies
+        run: pnpm install --resolution-only --no-frozen-lockfile --config.strict-peer-dependencies=true
+
       - name: 🔍 Lint
         run: pnpm lint
 
