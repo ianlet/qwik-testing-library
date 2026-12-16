@@ -15,7 +15,7 @@
     "@eslint/js": "10",
     "@noma.to/qwik-mock": "workspace:*",
     "@noma.to/qwik-testing-library": "workspace:*",
-    "@qwik.dev/core": "2.0.0-rc.4",
+    "@qwik.dev/core": "2.0.0-rc.6",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/user-event": "^14.6.15",
     "@types/node": "22.20.8",

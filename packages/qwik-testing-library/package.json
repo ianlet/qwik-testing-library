@@ -52,7 +52,7 @@
   "devDependencies": {
     "@builder.io/qwik": "1.20.5",
     "@eslint/js": "10",
-    "@qwik.dev/core": "2.0.0-rc.4",
+    "@qwik.dev/core": "2.0.0-rc.6",
     "@types/node": "22.20.8",
     "eslint": "10",
     "eslint-plugin-qwik": "1.20.3",
