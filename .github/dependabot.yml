@@ -14,6 +14,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/*"
         update-types: ["version-update:semver-major"]
+      # jest-dom 8 and above require vitest 5
+      - dependency-name: "@testing-library/jest-dom"
+        update-types: ["version-update:semver-major"]
       # Types match the oldest Node version tested in CI
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
