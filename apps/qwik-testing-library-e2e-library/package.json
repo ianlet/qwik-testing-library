@@ -44,7 +44,7 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/user-event": "^14.6.15",
     "@types/node": "22.20.8",
-    "@vitest/ui": "^4.1.12",
+    "@vitest/ui": "^5.1.2",
     "eslint": "10",
     "eslint-plugin-qwik": "2.0.0-rc.6",
     "globals": "^17.15.0",
@@ -56,6 +56,6 @@
     "undici": "*",
     "vite": "8.4.2",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }
