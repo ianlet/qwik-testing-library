@@ -23,6 +23,7 @@ jobs:
     outputs:
       qwik-v2: ${{ steps.qwik.outputs.v2 }}
       vitest: ${{ steps.vitest.outputs.version }}
+      vite: ${{ steps.vite.outputs.version }}
     steps:
       - name: ⬇️ Checkout repo
         uses: actions/checkout@v7
@@ -34,6 +35,10 @@ jobs:
       - name: 🔍 Read the vitest version in use
         id: vitest
         run: echo "version=$(jq -r '.devDependencies.vitest' packages/qwik-testing-library/package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: 🔍 Read the vite version in use
+        id: vite
+        run: echo "version=$(jq -r '.devDependencies.vite' packages/qwik-testing-library/package.json)" >> "$GITHUB_OUTPUT"
 
   main:
     needs: versions
@@ -59,29 +64,29 @@ jobs:
           - { major: "2", version: "${{ needs.versions.outputs.qwik-v2 }}" }
         dom: ["jsdom", "happy-dom"]
         vitest: ["${{ needs.versions.outputs.vitest }}"]
-        vite: ["8"]
+        vite: ["${{ needs.versions.outputs.vite }}"]
         include:
           # Oldest supported vitest, on the latest Qwik versions
           - node: "24"
             qwik: { major: "1", version: "1.20" }
             dom: "jsdom"
             vitest: "3"
-            vite: "8"
+            vite: "${{ needs.versions.outputs.vite }}"
           - node: "24"
             qwik: { major: "1", version: "1.20" }
             dom: "happy-dom"
             vitest: "3"
-            vite: "8"
+            vite: "${{ needs.versions.outputs.vite }}"
           - node: "24"
             qwik: { major: "2", version: "${{ needs.versions.outputs.qwik-v2 }}" }
             dom: "jsdom"
             vitest: "3"
-            vite: "8"
+            vite: "${{ needs.versions.outputs.vite }}"
           - node: "24"
             qwik: { major: "2", version: "${{ needs.versions.outputs.qwik-v2 }}" }
             dom: "happy-dom"
             vitest: "3"
-            vite: "8"
+            vite: "${{ needs.versions.outputs.vite }}"
           # Qwik v1 declares support for vite < 8
           - node: "24"
             qwik: { major: "1", version: "1.12" }
