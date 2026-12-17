@@ -38,7 +38,7 @@
   "license": "MIT",
   "devDependencies": {
     "all-contributors-cli": "^7.0.4",
-    "commitizen": "^4.3.2",
+    "commitizen": "^6.1.0",
     "cz-conventional-changelog": "^3.3.0",
     "doctoc": "^2.5.0",
     "semantic-release": "^26.0.2",
