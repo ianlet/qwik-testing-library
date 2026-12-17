@@ -21,7 +21,7 @@
     "@types/node": "22.20.8",
     "@vitest/ui": "^4.1.12",
     "eslint": "10",
-    "eslint-plugin-qwik": "2.0.0-rc.4",
+    "eslint-plugin-qwik": "2.0.0-rc.6",
     "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
     "jsdom": "^31.3.0",
