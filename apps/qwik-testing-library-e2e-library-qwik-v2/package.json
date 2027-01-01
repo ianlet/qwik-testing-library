@@ -22,14 +22,14 @@
     "@vitest/ui": "^4.1.12",
     "eslint": "10",
     "eslint-plugin-qwik": "2.0.0-rc.6",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
     "jsdom": "^31.3.0",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.79.0",
     "undici": "*",
-    "vite": "8.4.2",
+    "vite": "8.4.6",
     "vitest": "^4.1.12"
   }
 }
